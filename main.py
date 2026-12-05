@@ -32,7 +32,12 @@ def main() -> int:
         return 1
     dest_dir = output_directory()
     dest_dir.mkdir(parents=True, exist_ok=True)
-    shutil.copyfile(SOURCE, dest_dir / "entry.png")
+    dest = dest_dir / "entry.png"
+    shutil.copyfile(SOURCE, dest)
+    # Confirm the copy is complete: a short write must never pass as the entry.
+    if dest.stat().st_size != SOURCE.stat().st_size:
+        print("entry.png copy is incomplete", file=sys.stderr)
+        return 1
     return 0
 
 
